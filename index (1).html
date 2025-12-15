@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelius Residences - Luxury Living Redefined</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #D4BA8A;
+            --gold-dark: #A8894C;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --gray-dark: #2A2A2A;
+            --gray: #888888;
+            --white: #FFFFFF;
+            --cream: #F5F3EF;
+            --transition: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--charcoal);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* Typography */
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(10,10,10,0.9) 0%, transparent 100%);
+            transition: all 0.4s var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 4rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.8rem 2rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s var(--transition);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, 
+                rgba(10,10,10,0.3) 0%, 
+                rgba(10,10,10,0.1) 50%, 
+                rgba(10,10,10,0.8) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeUp 1.2s var(--transition) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            font-weight: 200;
+            letter-spacing: 0.1em;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--charcoal);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        .about-content {
+            padding: 2rem;
+        }
+
+        .about-content .section-label {
+            text-align: left;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .about-feature-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+        }
+
+        .about-feature span {
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        /* Amenities Section */
+        .amenities {
+            background: var(--black);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .amenity-card {
+            background: var(--charcoal);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.4s var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amenity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s var(--transition);
+        }
+
+        .amenity-card:hover {
+            border-color: var(--gold-dark);
+            transform: translateY(-5px);
+        }
+
+        .amenity-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .amenity-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: all 0.4s var(--transition);
+        }
+
+        .amenity-card:hover .amenity-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .amenity-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            font-weight: 400;
+        }
+
+        .amenity-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--charcoal);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.8) 100%);
+            opacity: 0;
+            transition: opacity 0.4s var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-caption h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-caption span {
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--black);
+            position: relative;
+        }
+
+        .pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .pricing-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--charcoal);
+            border: 1px solid var(--gray-dark);
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.4s var(--transition);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.05);
+            background: linear-gradient(180deg, var(--charcoal) 0%, rgba(201, 169, 110, 0.1) 100%);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--gold);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.3rem 1rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-type {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-name {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-area {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .pricing-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-note {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-dark);
+            font-size: 0.9rem;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--gold);
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s var(--transition);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .pricing-btn:hover,
+        .pricing-card.featured .pricing-btn {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--charcoal);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .location-map {
+            background: var(--gray-dark);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .location-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-info p {
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .location-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .location-highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .location-highlight-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .location-highlight h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .location-highlight span {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        /* Contact/Form Section */
+        .contact {
+            background: var(--black);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 2;
+            margin-bottom: 3rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+        }
+
+        .contact-item h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item span {
+            font-weight: 300;
+        }
+
+        .contact-form {
+            background: var(--charcoal);
+            padding: 4rem;
+            border: 1px solid var(--gray-dark);
+        }
+
+        .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form > p {
+            color: var(--gray);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: var(--black);
+            border: 1px solid var(--gray-dark);
+            color: var(--white);
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-family: 'Outfit', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--gold);
+            border: none;
+            color: var(--black);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s var(--transition);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-light);
+        }
+
+        .form-note {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem;
+            border-top: 1px solid var(--gray-dark);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand .logo {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            font-weight: 300;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col ul a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 300;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Admin Button */
+        .admin-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(201, 169, 110, 0.3);
+        }
+
+        .admin-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            section {
+                padding: 4rem 2rem;
+            }
+            
+            .about-grid,
+            .location-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .amenities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item:first-child {
+                grid-column: span 1;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full {
+                grid-column: span 1;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--charcoal);
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .modal-close {
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loader">
+        <div class="loading-logo" id="loader-logo">AURELIUS</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo" id="nav-logo">AURELIUS</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#pricing">Residences</a></li>
+            <li><a href="#location">Location</a></li>
+        </ul>
+        <button class="nav-cta" onclick="scrollToContact()">Enquire Now</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img id="hero-image" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" alt="Luxury Residence">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge" id="hero-badge">Pre-Launch Offer</div>
+            <h1 id="hero-title">Where Luxury Meets <span>Legacy</span></h1>
+            <p class="hero-tagline" id="hero-tagline">Ultra-luxury residences in the heart of South Mumbai, crafted for the discerning few</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number" id="stat1-number">2.5</div>
+                    <div class="stat-label" id="stat1-label">Acres of Lush Greens</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="stat2-number">42</div>
+                    <div class="stat-label" id="stat2-label">Limited Residences</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="stat3-number">360°</div>
+                    <div class="stat-label" id="stat3-label">Panoramic Views</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image">
+                <img id="about-image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Luxury Interior">
+            </div>
+            <div class="about-content">
+                <span class="section-label" id="about-label">The Vision</span>
+                <h2 id="about-title">A Testament to Timeless Elegance</h2>
+                <p id="about-desc">Aurelius Residences represents the pinnacle of luxury living in India. Meticulously designed by world-renowned architects and crafted with the finest materials sourced from around the globe, each residence is a masterpiece of contemporary elegance and timeless sophistication.</p>
+                <p id="about-desc2">From the moment you step into the grand lobby adorned with Italian marble and bespoke art installations, you'll understand that Aurelius is not just a home—it's a legacy that transcends generations.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✦</div>
+                        <span id="feature1">Italian Marble Finishes</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✦</div>
+                        <span id="feature2">Smart Home Automation</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✦</div>
+                        <span id="feature3">Private Elevator Access</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✦</div>
+                        <span id="feature4">24/7 Concierge Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities" id="amenities">
+        <div class="section-header">
+            <span class="section-label">World-Class</span>
+            <h2 class="section-title" id="amenities-title">Curated Amenities</h2>
+            <p class="section-desc" id="amenities-desc">Every element has been thoughtfully designed to enhance your lifestyle and provide an unparalleled living experience.</p>
+        </div>
+        <div class="amenities-grid" id="amenities-grid">
+            <!-- Amenities will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-header">
+            <span class="section-label">Visual Tour</span>
+            <h2 class="section-title" id="gallery-title">The Art of Living</h2>
+            <p class="section-desc" id="gallery-desc">Explore the breathtaking spaces and meticulous craftsmanship that define Aurelius Residences.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Gallery will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="pricing-container">
+            <div class="section-header">
+                <span class="section-label">Exclusive Collection</span>
+                <h2 class="section-title" id="pricing-title">Select Your Residence</h2>
+                <p class="section-desc" id="pricing-desc">Choose from our carefully curated collection of luxury residences, each offering a unique perspective on sophisticated living.</p>
+            </div>
+            <div class="pricing-cards" id="pricing-cards">
+                <!-- Pricing cards will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="location">
+        <div class="location-container">
+            <div class="location-map">
+                <img id="location-image" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80" alt="Location">
+            </div>
+            <div class="location-info">
+                <span class="section-label">Prime Location</span>
+                <h2 id="location-title">The Address of Distinction</h2>
+                <p id="location-desc">Nestled in the prestigious enclave of South Mumbai, Aurelius Residences offers unmatched connectivity to the city's finest establishments while maintaining an oasis of tranquility and exclusivity.</p>
+                <div class="location-highlights" id="location-highlights">
+                    <!-- Location highlights will be populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span class="section-label">Get In Touch</span>
+                <h2 id="contact-title">Begin Your Journey</h2>
+                <p id="contact-desc">Our dedicated team of property advisors is ready to provide you with exclusive insights and personalized consultation. Take the first step towards owning a piece of architectural magnificence.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>
+                            <h4>Experience Center</h4>
+                            <span id="contact-address">Aurelius Residences, Worli Sea Face, Mumbai 400018</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <span id="contact-phone">+91 22 6789 0000</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉</div>
+                        <div>
+                            <h4>Email</h4>
+                            <span id="contact-email">enquiry@aurelius.in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3 id="form-title">Request a Private Viewing</h3>
+                <p id="form-desc">Fill in your details below and we'll get in touch shortly.</p>
+                <form id="enquiry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" name="firstName" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" name="lastName" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label>Interested In</label>
+                            <select name="interest" id="interest-select">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label>Message (Optional)</label>
+                            <textarea name="message" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit">Schedule My Private Viewing</button>
+                    <p class="form-note" id="form-note">By submitting, you agree to our privacy policy and terms of service.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo" id="footer-logo">AURELIUS</a>
+                <p id="footer-desc">Aurelius Residences represents the pinnacle of luxury living, where every detail is crafted to perfection for the most discerning homeowners.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#amenities">Amenities</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#pricing">Residences</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">RERA Details</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#contact">Get in Touch</a></li>
+                    <li><a href="#">Book a Visit</a></li>
+                    <li><a href="#">Download Brochure</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p id="footer-copyright">© 2024 Aurelius Residences. All rights reserved. | RERA No: P51234567890</p>
+            <div class="footer-social">
+                <a href="#">f</a>
+                <a href="#">in</a>
+                <a href="#">ig</a>
+                <a href="#">yt</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Float Button -->
+    <button class="admin-float" onclick="window.location.href='dashboard.html'" title="Admin Dashboard">⚙</button>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <h3>Thank You!</h3>
+            <p id="modal-message">Your enquiry has been submitted successfully. Our team will contact you within 24 hours.</p>
+            <button class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Default Content Data
+        const defaultContent = {
+            // Brand
+            brandName: "AURELIUS",
+            
+            // Hero
+            heroBadge: "Pre-Launch Offer",
+            heroTitle: "Where Luxury Meets Legacy",
+            heroTitleHighlight: "Legacy",
+            heroTagline: "Ultra-luxury residences in the heart of South Mumbai, crafted for the discerning few",
+            heroImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80",
+            stat1Number: "2.5",
+            stat1Label: "Acres of Lush Greens",
+            stat2Number: "42",
+            stat2Label: "Limited Residences",
+            stat3Number: "360°",
+            stat3Label: "Panoramic Views",
+            
+            // About
+            aboutLabel: "The Vision",
+            aboutTitle: "A Testament to Timeless Elegance",
+            aboutDesc: "Aurelius Residences represents the pinnacle of luxury living in India. Meticulously designed by world-renowned architects and crafted with the finest materials sourced from around the globe, each residence is a masterpiece of contemporary elegance and timeless sophistication.",
+            aboutDesc2: "From the moment you step into the grand lobby adorned with Italian marble and bespoke art installations, you'll understand that Aurelius is not just a home—it's a legacy that transcends generations.",
+            aboutImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+            feature1: "Italian Marble Finishes",
+            feature2: "Smart Home Automation",
+            feature3: "Private Elevator Access",
+            feature4: "24/7 Concierge Service",
+            
+            // Amenities
+            amenitiesTitle: "Curated Amenities",
+            amenitiesDesc: "Every element has been thoughtfully designed to enhance your lifestyle and provide an unparalleled living experience.",
+            amenities: [
+                { icon: "🏊", title: "Infinity Pool", desc: "Temperature-controlled rooftop infinity pool with panoramic city views" },
+                { icon: "🏋️", title: "Wellness Center", desc: "State-of-the-art gymnasium with personal training facilities" },
+                { icon: "🎭", title: "Private Theatre", desc: "Dolby Atmos equipped screening room for exclusive entertainment" },
+                { icon: "🍽️", title: "Gourmet Dining", desc: "Resident-only restaurant with world-class culinary experiences" },
+                { icon: "🌳", title: "Zen Gardens", desc: "Landscaped meditation gardens designed by Japanese masters" },
+                { icon: "🚗", title: "Valet Parking", desc: "Climate-controlled basement parking with automated valet" },
+                { icon: "🛎️", title: "Concierge", desc: "24/7 dedicated concierge service for all your needs" },
+                { icon: "🔒", title: "Security", desc: "Multi-tier security with biometric access and surveillance" }
+            ],
+            
+            // Gallery
+            galleryTitle: "The Art of Living",
+            galleryDesc: "Explore the breathtaking spaces and meticulous craftsmanship that define Aurelius Residences.",
+            gallery: [
+                { image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80", title: "Grand Living Room", category: "Interior" },
+                { image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80", title: "Master Suite", category: "Bedroom" },
+                { image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80", title: "Gourmet Kitchen", category: "Kitchen" },
+                { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80", title: "Building Facade", category: "Exterior" },
+                { image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80", title: "Private Terrace", category: "Outdoor" }
+            ],
+            
+            // Pricing
+            pricingTitle: "Select Your Residence",
+            pricingDesc: "Choose from our carefully curated collection of luxury residences, each offering a unique perspective on sophisticated living.",
+            pricing: [
+                { 
+                    type: "Signature",
+                    name: "3 BHK Residence",
+                    area: "2,450 - 2,800 sq.ft.",
+                    price: "₹ 8.5 Cr",
+                    priceNote: "onwards",
+                    features: ["Premium Italian Flooring", "Modular Kitchen", "Home Automation", "2 Covered Parking"],
+                    featured: false
+                },
+                { 
+                    type: "Premium",
+                    name: "4 BHK Residence",
+                    area: "3,200 - 3,600 sq.ft.",
+                    price: "₹ 12.5 Cr",
+                    priceNote: "onwards",
+                    features: ["Imported Marble", "Private Study", "Butler's Pantry", "3 Covered Parking", "Private Lift Lobby"],
+                    featured: true
+                },
+                { 
+                    type: "Penthouse",
+                    name: "5 BHK Duplex",
+                    area: "5,500 - 6,200 sq.ft.",
+                    price: "₹ 25 Cr",
+                    priceNote: "onwards",
+                    features: ["Private Terrace Garden", "Swimming Pool", "Home Theatre", "4 Covered Parking", "Dedicated Elevator"],
+                    featured: false
+                }
+            ],
+            
+            // Location
+            locationTitle: "The Address of Distinction",
+            locationDesc: "Nestled in the prestigious enclave of South Mumbai, Aurelius Residences offers unmatched connectivity to the city's finest establishments while maintaining an oasis of tranquility and exclusivity.",
+            locationImage: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80",
+            locationHighlights: [
+                { icon: "🏥", title: "Healthcare", distance: "5 mins to Breach Candy Hospital" },
+                { icon: "🎓", title: "Education", distance: "10 mins to Cathedral School" },
+                { icon: "✈️", title: "Airport", distance: "45 mins to International Airport" },
+                { icon: "🛍️", title: "Shopping", distance: "8 mins to Palladium Mall" }
+            ],
+            
+            // Contact
+            contactTitle: "Begin Your Journey",
+            contactDesc: "Our dedicated team of property advisors is ready to provide you with exclusive insights and personalized consultation. Take the first step towards owning a piece of architectural magnificence.",
+            contactAddress: "Aurelius Residences, Worli Sea Face, Mumbai 400018",
+            contactPhone: "+91 22 6789 0000",
+            contactEmail: "enquiry@aurelius.in",
+            formTitle: "Request a Private Viewing",
+            formDesc: "Fill in your details below and we'll get in touch shortly.",
+            formNote: "By submitting, you agree to our privacy policy and terms of service.",
+            
+            // Footer
+            footerDesc: "Aurelius Residences represents the pinnacle of luxury living, where every detail is crafted to perfection for the most discerning homeowners.",
+            footerCopyright: "© 2024 Aurelius Residences. All rights reserved. | RERA No: P51234567890"
+        };
+
+        // Load content from localStorage or use defaults
+        function getContent() {
+            const saved = localStorage.getItem('siteContent');
+            return saved ? { ...defaultContent, ...JSON.parse(saved) } : defaultContent;
+        }
+
+        // Apply content to page
+        function applyContent() {
+            const content = getContent();
+            
+            // Brand
+            document.querySelectorAll('.logo').forEach(el => el.textContent = content.brandName);
+            document.getElementById('loader-logo').textContent = content.brandName;
+            
+            // Hero
+            document.getElementById('hero-badge').textContent = content.heroBadge;
+            document.getElementById('hero-title').innerHTML = content.heroTitle.replace(content.heroTitleHighlight, `<span>${content.heroTitleHighlight}</span>`);
+            document.getElementById('hero-tagline').textContent = content.heroTagline;
+            document.getElementById('hero-image').src = content.heroImage;
+            document.getElementById('stat1-number').textContent = content.stat1Number;
+            document.getElementById('stat1-label').textContent = content.stat1Label;
+            document.getElementById('stat2-number').textContent = content.stat2Number;
+            document.getElementById('stat2-label').textContent = content.stat2Label;
+            document.getElementById('stat3-number').textContent = content.stat3Number;
+            document.getElementById('stat3-label').textContent = content.stat3Label;
+            
+            // About
+            document.getElementById('about-label').textContent = content.aboutLabel;
+            document.getElementById('about-title').textContent = content.aboutTitle;
+            document.getElementById('about-desc').textContent = content.aboutDesc;
+            document.getElementById('about-desc2').textContent = content.aboutDesc2;
+            document.getElementById('about-image').src = content.aboutImage;
+            document.getElementById('feature1').textContent = content.feature1;
+            document.getElementById('feature2').textContent = content.feature2;
+            document.getElementById('feature3').textContent = content.feature3;
+            document.getElementById('feature4').textContent = content.feature4;
+            
+            // Amenities
+            document.getElementById('amenities-title').textContent = content.amenitiesTitle;
+            document.getElementById('amenities-desc').textContent = content.amenitiesDesc;
+            const amenitiesGrid = document.getElementById('amenities-grid');
+            amenitiesGrid.innerHTML = content.amenities.map(a => `
+                <div class="amenity-card">
+                    <div class="amenity-icon">${a.icon}</div>
+                    <h3>${a.title}</h3>
+                    <p>${a.desc}</p>
+                </div>
+            `).join('');
+            
+            // Gallery
+            document.getElementById('gallery-title').textContent = content.galleryTitle;
+            document.getElementById('gallery-desc').textContent = content.galleryDesc;
+            const galleryGrid = document.getElementById('gallery-grid');
+            galleryGrid.innerHTML = content.gallery.map(g => `
+                <div class="gallery-item">
+                    <img src="${g.image}" alt="${g.title}">
+                    <div class="gallery-overlay"></div>
+                    <div class="gallery-caption">
+                        <h4>${g.title}</h4>
+                        <span>${g.category}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Pricing
+            document.getElementById('pricing-title').textContent = content.pricingTitle;
+            document.getElementById('pricing-desc').textContent = content.pricingDesc;
+            const pricingCards = document.getElementById('pricing-cards');
+            pricingCards.innerHTML = content.pricing.map(p => `
+                <div class="pricing-card ${p.featured ? 'featured' : ''}">
+                    ${p.featured ? '<div class="pricing-badge">Most Popular</div>' : ''}
+                    <div class="pricing-type">${p.type}</div>
+                    <h3 class="pricing-name">${p.name}</h3>
+                    <div class="pricing-area">${p.area}</div>
+                    <div class="pricing-price">${p.price} <span>${p.priceNote}</span></div>
+                    <ul class="pricing-features">
+                        ${p.features.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <button class="pricing-btn" onclick="scrollToContact()">Enquire Now</button>
+                </div>
+            `).join('');
+            
+            // Update interest select options
+            const interestSelect = document.getElementById('interest-select');
+            interestSelect.innerHTML = content.pricing.map(p => 
+                `<option value="${p.type} - ${p.name}">${p.type} - ${p.name}</option>`
+            ).join('') + '<option value="General Enquiry">General Enquiry</option>';
+            
+            // Location
+            document.getElementById('location-title').textContent = content.locationTitle;
+            document.getElementById('location-desc').textContent = content.locationDesc;
+            document.getElementById('location-image').src = content.locationImage;
+            const locationHighlights = document.getElementById('location-highlights');
+            locationHighlights.innerHTML = content.locationHighlights.map(l => `
+                <div class="location-highlight">
+                    <div class="location-highlight-icon">${l.icon}</div>
+                    <div>
+                        <h4>${l.title}</h4>
+                        <span>${l.distance}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Contact
+            document.getElementById('contact-title').textContent = content.contactTitle;
+            document.getElementById('contact-desc').textContent = content.contactDesc;
+            document.getElementById('contact-address').textContent = content.contactAddress;
+            document.getElementById('contact-phone').textContent = content.contactPhone;
+            document.getElementById('contact-email').textContent = content.contactEmail;
+            document.getElementById('form-title').textContent = content.formTitle;
+            document.getElementById('form-desc').textContent = content.formDesc;
+            document.getElementById('form-note').textContent = content.formNote;
+            
+            // Footer
+            document.getElementById('footer-desc').textContent = content.footerDesc;
+            document.getElementById('footer-copyright').textContent = content.footerCopyright;
+        }
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to contact
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission
+        document.getElementById('enquiry-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const lead = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                interest: formData.get('interest'),
+                message: formData.get('message'),
+                status: 'new'
+            };
+            
+            // Save lead
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            leads.unshift(lead);
+            localStorage.setItem('leads', JSON.stringify(leads));
+            
+            // Show success modal
+            document.getElementById('success-modal').classList.add('active');
+            this.reset();
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('success-modal').classList.remove('active');
+        }
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            applyContent();
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

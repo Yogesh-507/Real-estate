@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Aurelius Residences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C9A96E;
+            --primary-light: #D4BA8A;
+            --primary-dark: #A8894C;
+            --bg-dark: #0F0F0F;
+            --bg-card: #1A1A1A;
+            --bg-input: #242424;
+            --border: #2A2A2A;
+            --text: #FFFFFF;
+            --text-secondary: #888888;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --info: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1510 100%);
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-logo p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: var(--bg-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .login-error {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        /* Dashboard Layout */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--primary);
+        }
+
+        .sidebar-header span {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .sidebar-nav {
+            padding: 1rem 0;
+        }
+
+        .nav-section {
+            padding: 0 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-input);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: rgba(201, 169, 110, 0.15);
+            color: var(--primary);
+        }
+
+        .nav-item-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .view-site-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.75rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .view-site-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .content-header h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Content Panels */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Image Upload */
+        .image-upload {
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .image-upload.has-image {
+            padding: 0;
+            border-style: solid;
+        }
+
+        .image-upload input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .image-upload-placeholder {
+            color: var(--text-secondary);
+        }
+
+        .image-upload-placeholder span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-upload img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-upload-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .image-upload:hover .image-upload-overlay {
+            opacity: 1;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .stat-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(201, 169, 110, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            background: var(--bg-input);
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-new {
+            background: rgba(33, 150, 243, 0.15);
+            color: var(--info);
+        }
+
+        .status-contacted {
+            background: rgba(255, 152, 0, 0.15);
+            color: var(--warning);
+        }
+
+        .status-converted {
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--success);
+        }
+
+        .status-closed {
+            background: rgba(136, 136, 136, 0.15);
+            color: var(--text-secondary);
+        }
+
+        /* Array Items Editor */
+        .array-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .array-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .array-item-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .array-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .array-item-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .array-item-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .array-item-btn.delete:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .add-item-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-item-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: var(--text);
+        }
+
+        .tab.active {
+            background: var(--bg-card);
+            color: var(--primary);
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.error {
+            border-color: var(--danger);
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+
+        /* Lead Detail Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        .modal-close:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .lead-detail-row {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lead-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .lead-detail-label {
+            width: 140px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .lead-detail-value {
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <h1>AURELIUS</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <div class="login-error" id="login-error">Invalid password. Please try again.</div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="login-btn">Access Dashboard</button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+                Default password: admin123
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>AURELIUS</h1>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div>
+                    <div class="nav-item active" data-panel="overview">
+                        <span class="nav-item-icon">📊</span>
+                        Dashboard
+                    </div>
+                    <div class="nav-item" data-panel="leads">
+                        <span class="nav-item-icon">👥</span>
+                        Leads
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Content</div>
+                    <div class="nav-item" data-panel="brand">
+                        <span class="nav-item-icon">🏷️</span>
+                        Brand & Hero
+                    </div>
+                    <div class="nav-item" data-panel="about">
+                        <span class="nav-item-icon">📝</span>
+                        About Section
+                    </div>
+                    <div class="nav-item" data-panel="amenities">
+                        <span class="nav-item-icon">✨</span>
+                        Amenities
+                    </div>
+                    <div class="nav-item" data-panel="gallery">
+                        <span class="nav-item-icon">🖼️</span>
+                        Gallery
+                    </div>
+                    <div class="nav-item" data-panel="pricing">
+                        <span class="nav-item-icon">💰</span>
+                        Pricing
+                    </div>
+                    <div class="nav-item" data-panel="location">
+                        <span class="nav-item-icon">📍</span>
+                        Location
+                    </div>
+                    <div class="nav-item" data-panel="contact">
+                        <span class="nav-item-icon">📞</span>
+                        Contact & Footer
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item" data-panel="settings">
+                        <span class="nav-item-icon">⚙️</span>
+                        Settings
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" class="view-site-btn">
+                    <span>↗</span>
+                    View Live Site
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Panel -->
+            <div class="panel active" id="panel-overview">
+                <div class="content-header">
+                    <h2>Dashboard Overview</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportLeads()">📥 Export Leads</button>
+                        <button class="btn btn-primary" onclick="location.href='index.html'" target="_blank">View Site ↗</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">👥</div>
+                        <div class="stat-card-value" id="total-leads">0</div>
+                        <div class="stat-card-label">Total Leads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">🆕</div>
+                        <div class="stat-card-value" id="new-leads">0</div>
+                        <div class="stat-card-label">New Leads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">📞</div>
+                        <div class="stat-card-value" id="contacted-leads">0</div>
+                        <div class="stat-card-label">Contacted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon">✅</div>
+                        <div class="stat-card-value" id="converted-leads">0</div>
+                        <div class="stat-card-label">Converted</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Leads</h3>
+                        <button class="btn btn-secondary btn-small" onclick="showPanel('leads')">View All</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Interest</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-leads-table">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leads Panel -->
+            <div class="panel" id="panel-leads">
+                <div class="content-header">
+                    <h2>Lead Management</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" onclick="exportLeads()">📥 Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Interest</th>
+                                        <th>Message</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-leads-table">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand & Hero Panel -->
+            <div class="panel" id="panel-brand">
+                <div class="content-header">
+                    <h2>Brand & Hero Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Brand Identity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Brand Name</label>
+                            <input type="text" id="edit-brandName" placeholder="Enter brand name">
+                            <p class="form-help">This appears in the logo, navigation, and footer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Hero Section</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Badge Text</label>
+                                <input type="text" id="edit-heroBadge" placeholder="e.g., Pre-Launch Offer">
+                            </div>
+                            <div class="form-group">
+                                <label>Highlight Word</label>
+                                <input type="text" id="edit-heroTitleHighlight" placeholder="Word to highlight in gold">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Main Title</label>
+                                <input type="text" id="edit-heroTitle" placeholder="Enter hero title">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Tagline</label>
+                                <textarea id="edit-heroTagline" placeholder="Enter tagline"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Hero Background Image</label>
+                            <div class="image-upload" id="hero-image-upload">
+                                <input type="file" accept="image/*" onchange="handleImageUpload(this, 'heroImage', 'hero-image-upload')">
+                                <div class="image-upload-placeholder">
+                                    <span>🖼️</span>
+                                    <p>Click to upload hero image</p>
+                                    <p style="font-size: 0.75rem;">Or paste an image URL in the field below</p>
+                                </div>
+                            </div>
+                            <input type="text" id="edit-heroImage" placeholder="Or enter image URL" style="margin-top: 0.5rem;">
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Statistics</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Stat 1 Number</label>
+                                <input type="text" id="edit-stat1Number" placeholder="e.g., 2.5">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 1 Label</label>
+                                <input type="text" id="edit-stat1Label" placeholder="e.g., Acres of Lush Greens">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 2 Number</label>
+                                <input type="text" id="edit-stat2Number" placeholder="e.g., 42">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 2 Label</label>
+                                <input type="text" id="edit-stat2Label" placeholder="e.g., Limited Residences">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 3 Number</label>
+                                <input type="text" id="edit-stat3Number" placeholder="e.g., 360°">
+                            </div>
+                            <div class="form-group">
+                                <label>Stat 3 Label</label>
+                                <input type="text" id="edit-stat3Label" placeholder="e.g., Panoramic Views">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Panel -->
+            <div class="panel" id="panel-about">
+                <div class="content-header">
+                    <h2>About Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Label</label>
+                                <input type="text" id="edit-aboutLabel" placeholder="e.g., The Vision">
+                            </div>
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-aboutTitle" placeholder="Enter section title">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description Paragraph 1</label>
+                                <textarea id="edit-aboutDesc" placeholder="Enter first paragraph"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description Paragraph 2</label>
+                                <textarea id="edit-aboutDesc2" placeholder="Enter second paragraph"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>About Image</label>
+                            <div class="image-upload" id="about-image-upload">
+                                <input type="file" accept="image/*" onchange="handleImageUpload(this, 'aboutImage', 'about-image-upload')">
+                                <div class="image-upload-placeholder">
+                                    <span>🖼️</span>
+                                    <p>Click to upload about image</p>
+                                </div>
+                            </div>
+                            <input type="text" id="edit-aboutImage" placeholder="Or enter image URL" style="margin-top: 0.5rem;">
+                        </div>
+
+                        <h4 style="margin: 2rem 0 1rem; color: var(--primary);">Key Features</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Feature 1</label>
+                                <input type="text" id="edit-feature1" placeholder="e.g., Italian Marble Finishes">
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 2</label>
+                                <input type="text" id="edit-feature2" placeholder="e.g., Smart Home Automation">
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 3</label>
+                                <input type="text" id="edit-feature3" placeholder="e.g., Private Elevator Access">
+                            </div>
+                            <div class="form-group">
+                                <label>Feature 4</label>
+                                <input type="text" id="edit-feature4" placeholder="e.g., 24/7 Concierge Service">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amenities Panel -->
+            <div class="panel" id="panel-amenities">
+                <div class="content-header">
+                    <h2>Amenities Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Section Header</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-amenitiesTitle" placeholder="e.g., Curated Amenities">
+                            </div>
+                            <div class="form-group">
+                                <label>Section Description</label>
+                                <input type="text" id="edit-amenitiesDesc" placeholder="Enter description">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Amenity Items</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="amenities-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button class="add-item-btn" onclick="addAmenity()">+ Add Amenity</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Panel -->
+            <div class="panel" id="panel-gallery">
+                <div class="content-header">
+                    <h2>Gallery Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Section Header</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-galleryTitle" placeholder="e.g., The Art of Living">
+                            </div>
+                            <div class="form-group">
+                                <label>Section Description</label>
+                                <input type="text" id="edit-galleryDesc" placeholder="Enter description">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Gallery Images</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="gallery-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button class="add-item-btn" onclick="addGalleryItem()">+ Add Gallery Image</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Panel -->
+            <div class="panel" id="panel-pricing">
+                <div class="content-header">
+                    <h2>Pricing Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Section Header</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-pricingTitle" placeholder="e.g., Select Your Residence">
+                            </div>
+                            <div class="form-group">
+                                <label>Section Description</label>
+                                <input type="text" id="edit-pricingDesc" placeholder="Enter description">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pricing Plans</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="pricing-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button class="add-item-btn" onclick="addPricingPlan()">+ Add Pricing Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Panel -->
+            <div class="panel" id="panel-location">
+                <div class="content-header">
+                    <h2>Location Section</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-locationTitle" placeholder="e.g., The Address of Distinction">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea id="edit-locationDesc" placeholder="Enter location description"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Location Image / Map</label>
+                            <div class="image-upload" id="location-image-upload">
+                                <input type="file" accept="image/*" onchange="handleImageUpload(this, 'locationImage', 'location-image-upload')">
+                                <div class="image-upload-placeholder">
+                                    <span>🗺️</span>
+                                    <p>Click to upload location image or map</p>
+                                </div>
+                            </div>
+                            <input type="text" id="edit-locationImage" placeholder="Or enter image URL" style="margin-top: 0.5rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Nearby Highlights</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="location-highlights-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <button class="add-item-btn" onclick="addLocationHighlight()">+ Add Highlight</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Panel -->
+            <div class="panel" id="panel-contact">
+                <div class="content-header">
+                    <h2>Contact & Footer</h2>
+                    <button class="btn btn-primary" onclick="saveContent()">💾 Save Changes</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Contact Section</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Section Title</label>
+                                <input type="text" id="edit-contactTitle" placeholder="e.g., Begin Your Journey">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea id="edit-contactDesc" placeholder="Enter contact section description"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address</label>
+                                <input type="text" id="edit-contactAddress" placeholder="Enter full address">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" id="edit-contactPhone" placeholder="+91 XX XXXX XXXX">
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="edit-contactEmail" placeholder="enquiry@example.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Enquiry Form</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Form Title</label>
+                                <input type="text" id="edit-formTitle" placeholder="e.g., Request a Private Viewing">
+                            </div>
+                            <div class="form-group">
+                                <label>Form Description</label>
+                                <input type="text" id="edit-formDesc" placeholder="Enter form description">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Form Note (Privacy)</label>
+                                <input type="text" id="edit-formNote" placeholder="Privacy policy note">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Footer</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Footer Description</label>
+                            <textarea id="edit-footerDesc" placeholder="Enter footer description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Copyright Text</label>
+                            <input type="text" id="edit-footerCopyright" placeholder="© 2024 Brand Name. All rights reserved.">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="panel" id="panel-settings">
+                <div class="content-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Change Password</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group" style="max-width: 400px;">
+                            <label>New Password</label>
+                            <input type="password" id="new-password" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group" style="max-width: 400px;">
+                            <label>Confirm Password</label>
+                            <input type="password" id="confirm-password" placeholder="Confirm new password">
+                        </div>
+                        <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Data Management</h3>
+                    </div>
+                    <div class="card-body">
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Reset all content to default values or clear all leads data.
+                        </p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-secondary" onclick="resetContent()">Reset Content to Default</button>
+                            <button class="btn btn-danger" onclick="clearLeads()">Clear All Leads</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Logout</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-secondary" onclick="logout()">Logout from Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lead Detail Modal -->
+    <div class="modal-overlay" id="lead-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Lead Details</h3>
+                <button class="modal-close" onclick="closeLeadModal()">×</button>
+            </div>
+            <div class="modal-body" id="lead-modal-content">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <select id="lead-status-select" style="padding: 0.75rem; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; color: var(--text);">
+                    <option value="new">New</option>
+                    <option value="contacted">Contacted</option>
+                    <option value="converted">Converted</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <button class="btn btn-primary" onclick="updateLeadStatus()">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // Default Content (same as landing page)
+        const defaultContent = {
+            brandName: "AURELIUS",
+            heroBadge: "Pre-Launch Offer",
+            heroTitle: "Where Luxury Meets Legacy",
+            heroTitleHighlight: "Legacy",
+            heroTagline: "Ultra-luxury residences in the heart of South Mumbai, crafted for the discerning few",
+            heroImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80",
+            stat1Number: "2.5",
+            stat1Label: "Acres of Lush Greens",
+            stat2Number: "42",
+            stat2Label: "Limited Residences",
+            stat3Number: "360°",
+            stat3Label: "Panoramic Views",
+            aboutLabel: "The Vision",
+            aboutTitle: "A Testament to Timeless Elegance",
+            aboutDesc: "Aurelius Residences represents the pinnacle of luxury living in India. Meticulously designed by world-renowned architects and crafted with the finest materials sourced from around the globe, each residence is a masterpiece of contemporary elegance and timeless sophistication.",
+            aboutDesc2: "From the moment you step into the grand lobby adorned with Italian marble and bespoke art installations, you'll understand that Aurelius is not just a home—it's a legacy that transcends generations.",
+            aboutImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+            feature1: "Italian Marble Finishes",
+            feature2: "Smart Home Automation",
+            feature3: "Private Elevator Access",
+            feature4: "24/7 Concierge Service",
+            amenitiesTitle: "Curated Amenities",
+            amenitiesDesc: "Every element has been thoughtfully designed to enhance your lifestyle and provide an unparalleled living experience.",
+            amenities: [
+                { icon: "🏊", title: "Infinity Pool", desc: "Temperature-controlled rooftop infinity pool with panoramic city views" },
+                { icon: "🏋️", title: "Wellness Center", desc: "State-of-the-art gymnasium with personal training facilities" },
+                { icon: "🎭", title: "Private Theatre", desc: "Dolby Atmos equipped screening room for exclusive entertainment" },
+                { icon: "🍽️", title: "Gourmet Dining", desc: "Resident-only restaurant with world-class culinary experiences" },
+                { icon: "🌳", title: "Zen Gardens", desc: "Landscaped meditation gardens designed by Japanese masters" },
+                { icon: "🚗", title: "Valet Parking", desc: "Climate-controlled basement parking with automated valet" },
+                { icon: "🛎️", title: "Concierge", desc: "24/7 dedicated concierge service for all your needs" },
+                { icon: "🔒", title: "Security", desc: "Multi-tier security with biometric access and surveillance" }
+            ],
+            galleryTitle: "The Art of Living",
+            galleryDesc: "Explore the breathtaking spaces and meticulous craftsmanship that define Aurelius Residences.",
+            gallery: [
+                { image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80", title: "Grand Living Room", category: "Interior" },
+                { image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80", title: "Master Suite", category: "Bedroom" },
+                { image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80", title: "Gourmet Kitchen", category: "Kitchen" },
+                { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80", title: "Building Facade", category: "Exterior" },
+                { image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80", title: "Private Terrace", category: "Outdoor" }
+            ],
+            pricingTitle: "Select Your Residence",
+            pricingDesc: "Choose from our carefully curated collection of luxury residences, each offering a unique perspective on sophisticated living.",
+            pricing: [
+                { type: "Signature", name: "3 BHK Residence", area: "2,450 - 2,800 sq.ft.", price: "₹ 8.5 Cr", priceNote: "onwards", features: ["Premium Italian Flooring", "Modular Kitchen", "Home Automation", "2 Covered Parking"], featured: false },
+                { type: "Premium", name: "4 BHK Residence", area: "3,200 - 3,600 sq.ft.", price: "₹ 12.5 Cr", priceNote: "onwards", features: ["Imported Marble", "Private Study", "Butler's Pantry", "3 Covered Parking", "Private Lift Lobby"], featured: true },
+                { type: "Penthouse", name: "5 BHK Duplex", area: "5,500 - 6,200 sq.ft.", price: "₹ 25 Cr", priceNote: "onwards", features: ["Private Terrace Garden", "Swimming Pool", "Home Theatre", "4 Covered Parking", "Dedicated Elevator"], featured: false }
+            ],
+            locationTitle: "The Address of Distinction",
+            locationDesc: "Nestled in the prestigious enclave of South Mumbai, Aurelius Residences offers unmatched connectivity to the city's finest establishments while maintaining an oasis of tranquility and exclusivity.",
+            locationImage: "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80",
+            locationHighlights: [
+                { icon: "🏥", title: "Healthcare", distance: "5 mins to Breach Candy Hospital" },
+                { icon: "🎓", title: "Education", distance: "10 mins to Cathedral School" },
+                { icon: "✈️", title: "Airport", distance: "45 mins to International Airport" },
+                { icon: "🛍️", title: "Shopping", distance: "8 mins to Palladium Mall" }
+            ],
+            contactTitle: "Begin Your Journey",
+            contactDesc: "Our dedicated team of property advisors is ready to provide you with exclusive insights and personalized consultation. Take the first step towards owning a piece of architectural magnificence.",
+            contactAddress: "Aurelius Residences, Worli Sea Face, Mumbai 400018",
+            contactPhone: "+91 22 6789 0000",
+            contactEmail: "enquiry@aurelius.in",
+            formTitle: "Request a Private Viewing",
+            formDesc: "Fill in your details below and we'll get in touch shortly.",
+            formNote: "By submitting, you agree to our privacy policy and terms of service.",
+            footerDesc: "Aurelius Residences represents the pinnacle of luxury living, where every detail is crafted to perfection for the most discerning homeowners.",
+            footerCopyright: "© 2024 Aurelius Residences. All rights reserved. | RERA No: P51234567890"
+        };
+
+        let content = {};
+        let currentLeadId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadContent();
+            setupNavigation();
+            loadLeads();
+        });
+
+        // Authentication
+        function checkAuth() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (isLoggedIn) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('login-password').value;
+            const savedPassword = localStorage.getItem('adminPassword') || 'admin123';
+            
+            if (password === savedPassword) {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById('login-error').classList.remove('show');
+            } else {
+                document.getElementById('login-error').classList.add('show');
+            }
+        });
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            location.reload();
+        }
+
+        function changePassword() {
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-password').value;
+            
+            if (newPass.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            localStorage.setItem('adminPassword', newPass);
+            showToast('Password updated successfully', 'success');
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+
+        // Navigation
+        function setupNavigation() {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const panel = this.dataset.panel;
+                    showPanel(panel);
+                });
+            });
+        }
+
+        function showPanel(panelId) {
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.panel === panelId);
+            });
+            
+            // Update panels
+            document.querySelectorAll('.panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === `panel-${panelId}`);
+            });
+        }
+
+        // Content Management
+        function loadContent() {
+            const saved = localStorage.getItem('siteContent');
+            content = saved ? { ...defaultContent, ...JSON.parse(saved) } : { ...defaultContent };
+            populateFields();
+            renderArrayItems();
+        }
+
+        function populateFields() {
+            // Simple fields
+            const simpleFields = [
+                'brandName', 'heroBadge', 'heroTitle', 'heroTitleHighlight', 'heroTagline', 'heroImage',
+                'stat1Number', 'stat1Label', 'stat2Number', 'stat2Label', 'stat3Number', 'stat3Label',
+                'aboutLabel', 'aboutTitle', 'aboutDesc', 'aboutDesc2', 'aboutImage',
+                'feature1', 'feature2', 'feature3', 'feature4',
+                'amenitiesTitle', 'amenitiesDesc',
+                'galleryTitle', 'galleryDesc',
+                'pricingTitle', 'pricingDesc',
+                'locationTitle', 'locationDesc', 'locationImage',
+                'contactTitle', 'contactDesc', 'contactAddress', 'contactPhone', 'contactEmail',
+                'formTitle', 'formDesc', 'formNote',
+                'footerDesc', 'footerCopyright'
+            ];
+            
+            simpleFields.forEach(field => {
+                const el = document.getElementById(`edit-${field}`);
+                if (el) el.value = content[field] || '';
+            });
+
+            // Update image previews
+            updateImagePreview('hero-image-upload', content.heroImage);
+            updateImagePreview('about-image-upload', content.aboutImage);
+            updateImagePreview('location-image-upload', content.locationImage);
+        }
+
+        function updateImagePreview(containerId, imageUrl) {
+            const container = document.getElementById(containerId);
+            if (imageUrl && container) {
+                container.classList.add('has-image');
+                container.innerHTML = `
+                    <input type="file" accept="image/*" onchange="handleImageUpload(this, '${containerId.replace('-image-upload', 'Image').replace('hero-', 'hero').replace('about-', 'about').replace('location-', 'location')}', '${containerId}')">
+                    <img src="${imageUrl}" alt="Preview">
+                    <div class="image-upload-overlay">
+                        <span style="color: white;">Click to change</span>
+                    </div>
+                `;
+            }
+        }
+
+        function handleImageUpload(input, field, containerId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    content[field] = e.target.result;
+                    document.getElementById(`edit-${field}`).value = e.target.result;
+                    updateImagePreview(containerId, e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderArrayItems() {
+            renderAmenities();
+            renderGallery();
+            renderPricing();
+            renderLocationHighlights();
+        }
+
+        function renderAmenities() {
+            const container = document.getElementById('amenities-list');
+            container.innerHTML = content.amenities.map((item, index) => `
+                <div class="array-item">
+                    <div class="array-item-header">
+                        <span class="array-item-title">Amenity ${index + 1}</span>
+                        <div class="array-item-actions">
+                            <button class="array-item-btn delete" onclick="deleteAmenity(${index})">🗑</button>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Icon (Emoji)</label>
+                            <input type="text" value="${item.icon}" onchange="updateAmenity(${index}, 'icon', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" value="${item.title}" onchange="updateAmenity(${index}, 'title', this.value)">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description</label>
+                            <input type="text" value="${item.desc}" onchange="updateAmenity(${index}, 'desc', this.value)">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addAmenity() {
+            content.amenities.push({ icon: "✨", title: "New Amenity", desc: "Description here" });
+            renderAmenities();
+        }
+
+        function updateAmenity(index, field, value) {
+            content.amenities[index][field] = value;
+        }
+
+        function deleteAmenity(index) {
+            content.amenities.splice(index, 1);
+            renderAmenities();
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-list');
+            container.innerHTML = content.gallery.map((item, index) => `
+                <div class="array-item">
+                    <div class="array-item-header">
+                        <span class="array-item-title">Image ${index + 1}</span>
+                        <div class="array-item-actions">
+                            <button class="array-item-btn delete" onclick="deleteGalleryItem(${index})">🗑</button>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Image URL</label>
+                            <input type="text" value="${item.image}" onchange="updateGalleryItem(${index}, 'image', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" value="${item.title}" onchange="updateGalleryItem(${index}, 'title', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" value="${item.category}" onchange="updateGalleryItem(${index}, 'category', this.value)">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addGalleryItem() {
+            content.gallery.push({ image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80", title: "New Image", category: "Category" });
+            renderGallery();
+        }
+
+        function updateGalleryItem(index, field, value) {
+            content.gallery[index][field] = value;
+        }
+
+        function deleteGalleryItem(index) {
+            content.gallery.splice(index, 1);
+            renderGallery();
+        }
+
+        function renderPricing() {
+            const container = document.getElementById('pricing-list');
+            container.innerHTML = content.pricing.map((item, index) => `
+                <div class="array-item">
+                    <div class="array-item-header">
+                        <span class="array-item-title">${item.type} - ${item.name}</span>
+                        <div class="array-item-actions">
+                            <button class="array-item-btn delete" onclick="deletePricingPlan(${index})">🗑</button>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Type</label>
+                            <input type="text" value="${item.type}" onchange="updatePricingPlan(${index}, 'type', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" value="${item.name}" onchange="updatePricingPlan(${index}, 'name', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Area</label>
+                            <input type="text" value="${item.area}" onchange="updatePricingPlan(${index}, 'area', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Price</label>
+                            <input type="text" value="${item.price}" onchange="updatePricingPlan(${index}, 'price', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Price Note</label>
+                            <input type="text" value="${item.priceNote}" onchange="updatePricingPlan(${index}, 'priceNote', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Featured</label>
+                            <select onchange="updatePricingPlan(${index}, 'featured', this.value === 'true')">
+                                <option value="false" ${!item.featured ? 'selected' : ''}>No</option>
+                                <option value="true" ${item.featured ? 'selected' : ''}>Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Features (comma separated)</label>
+                            <input type="text" value="${item.features.join(', ')}" onchange="updatePricingPlan(${index}, 'features', this.value.split(',').map(f => f.trim()))">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addPricingPlan() {
+            content.pricing.push({ type: "New", name: "New Plan", area: "X,XXX sq.ft.", price: "₹ X Cr", priceNote: "onwards", features: ["Feature 1", "Feature 2"], featured: false });
+            renderPricing();
+        }
+
+        function updatePricingPlan(index, field, value) {
+            content.pricing[index][field] = value;
+        }
+
+        function deletePricingPlan(index) {
+            content.pricing.splice(index, 1);
+            renderPricing();
+        }
+
+        function renderLocationHighlights() {
+            const container = document.getElementById('location-highlights-list');
+            container.innerHTML = content.locationHighlights.map((item, index) => `
+                <div class="array-item">
+                    <div class="array-item-header">
+                        <span class="array-item-title">Highlight ${index + 1}</span>
+                        <div class="array-item-actions">
+                            <button class="array-item-btn delete" onclick="deleteLocationHighlight(${index})">🗑</button>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Icon (Emoji)</label>
+                            <input type="text" value="${item.icon}" onchange="updateLocationHighlight(${index}, 'icon', this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" value="${item.title}" onchange="updateLocationHighlight(${index}, 'title', this.value)">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Distance/Info</label>
+                            <input type="text" value="${item.distance}" onchange="updateLocationHighlight(${index}, 'distance', this.value)">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addLocationHighlight() {
+            content.locationHighlights.push({ icon: "📍", title: "New Highlight", distance: "X mins to destination" });
+            renderLocationHighlights();
+        }
+
+        function updateLocationHighlight(index, field, value) {
+            content.locationHighlights[index][field] = value;
+        }
+
+        function deleteLocationHighlight(index) {
+            content.locationHighlights.splice(index, 1);
+            renderLocationHighlights();
+        }
+
+        function saveContent() {
+            // Collect simple fields
+            const simpleFields = [
+                'brandName', 'heroBadge', 'heroTitle', 'heroTitleHighlight', 'heroTagline', 'heroImage',
+                'stat1Number', 'stat1Label', 'stat2Number', 'stat2Label', 'stat3Number', 'stat3Label',
+                'aboutLabel', 'aboutTitle', 'aboutDesc', 'aboutDesc2', 'aboutImage',
+                'feature1', 'feature2', 'feature3', 'feature4',
+                'amenitiesTitle', 'amenitiesDesc',
+                'galleryTitle', 'galleryDesc',
+                'pricingTitle', 'pricingDesc',
+                'locationTitle', 'locationDesc', 'locationImage',
+                'contactTitle', 'contactDesc', 'contactAddress', 'contactPhone', 'contactEmail',
+                'formTitle', 'formDesc', 'formNote',
+                'footerDesc', 'footerCopyright'
+            ];
+            
+            simpleFields.forEach(field => {
+                const el = document.getElementById(`edit-${field}`);
+                if (el) content[field] = el.value;
+            });
+            
+            localStorage.setItem('siteContent', JSON.stringify(content));
+            showToast('Changes saved successfully!', 'success');
+        }
+
+        function resetContent() {
+            if (confirm('Are you sure you want to reset all content to default? This cannot be undone.')) {
+                localStorage.removeItem('siteContent');
+                content = { ...defaultContent };
+                populateFields();
+                renderArrayItems();
+                showToast('Content reset to default', 'success');
+            }
+        }
+
+        // Leads Management
+        function loadLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            
+            // Stats
+            document.getElementById('total-leads').textContent = leads.length;
+            document.getElementById('new-leads').textContent = leads.filter(l => l.status === 'new').length;
+            document.getElementById('contacted-leads').textContent = leads.filter(l => l.status === 'contacted').length;
+            document.getElementById('converted-leads').textContent = leads.filter(l => l.status === 'converted').length;
+            
+            // Recent leads table
+            const recentTable = document.getElementById('recent-leads-table');
+            recentTable.innerHTML = leads.slice(0, 5).map(lead => `
+                <tr>
+                    <td>${lead.firstName} ${lead.lastName}</td>
+                    <td>${lead.email}</td>
+                    <td>${lead.phone}</td>
+                    <td>${lead.interest}</td>
+                    <td><span class="status-badge status-${lead.status}">${lead.status}</span></td>
+                    <td>${new Date(lead.date).toLocaleDateString()}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">No leads yet</td></tr>';
+            
+            // All leads table
+            const allTable = document.getElementById('all-leads-table');
+            allTable.innerHTML = leads.map(lead => `
+                <tr>
+                    <td>${lead.firstName} ${lead.lastName}</td>
+                    <td>${lead.email}</td>
+                    <td>${lead.phone}</td>
+                    <td>${lead.interest}</td>
+                    <td>${lead.message ? lead.message.substring(0, 30) + '...' : '-'}</td>
+                    <td><span class="status-badge status-${lead.status}">${lead.status}</span></td>
+                    <td>${new Date(lead.date).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-small" onclick="viewLead(${lead.id})">View</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No leads yet</td></tr>';
+        }
+
+        function viewLead(id) {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            const lead = leads.find(l => l.id === id);
+            
+            if (lead) {
+                currentLeadId = id;
+                document.getElementById('lead-modal-content').innerHTML = `
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Name</div>
+                        <div class="lead-detail-value">${lead.firstName} ${lead.lastName}</div>
+                    </div>
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Email</div>
+                        <div class="lead-detail-value"><a href="mailto:${lead.email}" style="color: var(--primary);">${lead.email}</a></div>
+                    </div>
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Phone</div>
+                        <div class="lead-detail-value"><a href="tel:${lead.phone}" style="color: var(--primary);">${lead.phone}</a></div>
+                    </div>
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Interest</div>
+                        <div class="lead-detail-value">${lead.interest}</div>
+                    </div>
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Message</div>
+                        <div class="lead-detail-value">${lead.message || 'No message'}</div>
+                    </div>
+                    <div class="lead-detail-row">
+                        <div class="lead-detail-label">Date</div>
+                        <div class="lead-detail-value">${new Date(lead.date).toLocaleString()}</div>
+                    </div>
+                `;
+                document.getElementById('lead-status-select').value = lead.status;
+                document.getElementById('lead-modal').classList.add('active');
+            }
+        }
+
+        function closeLeadModal() {
+            document.getElementById('lead-modal').classList.remove('active');
+            currentLeadId = null;
+        }
+
+        function updateLeadStatus() {
+            if (currentLeadId) {
+                const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+                const index = leads.findIndex(l => l.id === currentLeadId);
+                if (index !== -1) {
+                    leads[index].status = document.getElementById('lead-status-select').value;
+                    localStorage.setItem('leads', JSON.stringify(leads));
+                    loadLeads();
+                    closeLeadModal();
+                    showToast('Lead status updated', 'success');
+                }
+            }
+        }
+
+        function exportLeads() {
+            const leads = JSON.parse(localStorage.getItem('leads') || '[]');
+            if (leads.length === 0) {
+                showToast('No leads to export', 'error');
+                return;
+            }
+            
+            const headers = ['Name', 'Email', 'Phone', 'Interest', 'Message', 'Status', 'Date'];
+            const csv = [
+                headers.join(','),
+                ...leads.map(l => [
+                    `"${l.firstName} ${l.lastName}"`,
+                    l.email,
+                    l.phone,
+                    `"${l.interest}"`,
+                    `"${l.message || ''}"`,
+                    l.status,
+                    new Date(l.date).toLocaleDateString()
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `leads_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            showToast('Leads exported successfully', 'success');
+        }
+
+        function clearLeads() {
+            if (confirm('Are you sure you want to delete all leads? This cannot be undone.')) {
+                localStorage.removeItem('leads');
+                loadLeads();
+                showToast('All leads cleared', 'success');
+            }
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span class="toast-icon">${type === 'success' ? '✓' : '✕'}</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
